@@ -47,9 +47,9 @@ Python **3.10+**: `pip install -r requirements-mcp.txt` — see `docs/CURSOR_MCP
 
 ## Submitting your evaluation
 
-**Start here:** **`SUBMIT_CHECKLIST.md`** (Confluence + email + portal steps).
+**Start here:** **`SUBMIT_CHECKLIST.md`** (Confluence + program portal).
 
-Also: `docs/CONFLUENCE_PAGE.md` · `docs/EMAIL_TO_QA_HEAD.md` · `docs/C2_ASSESSMENT_EVIDENCE.md`
+Also: `docs/CONFLUENCE_PAGE.md` · `docs/C2_ASSESSMENT_EVIDENCE.md`
 
 ## Limitations
 

@@ -88,14 +88,6 @@ chmod +x scripts/package_submission.sh
 # Output: dist/c2-vault-doc-manager-poc.zip
 ```
 
-Attach to the Confluence page or email thread with the same summary as above.
+Attach to the Confluence page with the same summary as above.
 
----
-
-## Email snippet to QA head
-
-> Hi [Name],  
-> I’ve completed the C2 **project-based** POC for Vault Doc Manager — spec-driven sanity tests, MCP tool surface, RAG over our sanity sheet, and a small agent demo.  
-> **Repo:** [link] · **Run:** `./demo.sh` · **Wiki:** [Confluence link]  
-> APIs are mocked for time; the spec and MCP contracts match how we’d wire QA automation next.  
-> Happy to walk through a 10-minute demo if useful.
+Submit **GitHub + Confluence links** via your official C2 / L&D portal when available.

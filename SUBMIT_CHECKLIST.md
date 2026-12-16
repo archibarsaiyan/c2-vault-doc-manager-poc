@@ -13,7 +13,7 @@ Your repo is ready. Complete these steps to close the assessment.
 ./scripts/capture_evidence.sh
 ```
 
-- [ ] Attach `docs/evidence/demo-transcript.txt` to Confluence or email
+- [ ] Attach `docs/evidence/demo-transcript.txt` to Confluence (optional)
 
 ## Step 3 — Confluence / internal wiki (10 min)
 
@@ -23,16 +23,12 @@ Your repo is ready. Complete these steps to close the assessment.
 - [ ] Optional: attach ZIP from `dist/c2-vault-doc-manager-poc.zip` (`./scripts/package_submission.sh` to regenerate)
 - [ ] Copy Confluence URL for Step 4
 
-## Step 4 — Email QA head (5 min)
+## Step 4 — Program portal / L&D (if applicable)
 
-- [ ] Open `docs/EMAIL_TO_QA_HEAD.md`
-- [ ] Replace `[Name]` and add Confluence link from Step 3
-- [ ] Send
-
-## Step 5 — Program portal (if your org has one)
-
-- [ ] Submit GitHub URL + Confluence URL in the official C2 evaluation form
+- [ ] Submit **GitHub URL** + **Confluence URL** in the official C2 evaluation form or portal
 - [ ] Select skills demonstrated: **Spec-driven testing**, **MCP** (add RAG, AI Agents if the form allows multiples)
+
+No separate email to QA leadership is required for this submission path.
 
 ## Reference docs (for reviewers)
 
