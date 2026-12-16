@@ -1,6 +1,6 @@
 # C2 evaluation — talking points (SE/SSE)
 
-> **Submit:** `docs/SUBMISSION.md` · **Slides:** `docs/SLIDES.md` · **One command:** `./demo.sh`
+> **Submit:** `SUBMIT_CHECKLIST.md` · **Evidence:** `docs/C2_ASSESSMENT_EVIDENCE.md` · **Demo:** `./demo.sh`
 
 ## Problem framing
 
