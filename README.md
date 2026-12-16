@@ -54,3 +54,7 @@ See **`docs/SUBMISSION.md`** (git repo primary, Confluence page, ZIP backup).
 - Mock API harness only (`tests/harness.py`).
 - RAG uses lightweight local search (no cloud embeddings).
 - Agent is deterministic for reliable live demos.
+
+## Public repository note
+
+`data/Vault_Doc_Manager_Sanity_Test_Sheet.csv` uses **placeholder** QA base URL and bucket names. Use your internal runbook for real environment values.
