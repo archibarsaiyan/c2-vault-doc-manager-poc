@@ -22,15 +22,17 @@ git status   # confirm no .env / secrets
 git commit -m "C2 evaluation POC: Vault Doc Manager AI-assisted sanity"
 ```
 
-Push to your org’s GitHub / GitLab / Azure DevOps / **Cursor Origin** and share the clone URL with QA / L&D.
+**Published repo:** https://github.com/archibarsaiyan/c2-vault-doc-manager-poc
 
-**Evaluator quick start (put in repo README or PR description):**
+**Evaluator quick start:**
 
 ```bash
-git clone <URL>
-cd c2-evaluation-poc
+git clone https://github.com/archibarsaiyan/c2-vault-doc-manager-poc.git
+cd c2-vault-doc-manager-poc
 chmod +x demo.sh && ./demo.sh
 ```
+
+**Candidate checklist:** `SUBMIT_CHECKLIST.md` at repo root.
 
 ---
 
