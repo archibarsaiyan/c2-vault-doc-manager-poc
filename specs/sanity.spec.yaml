@@ -1,0 +1,265 @@
+# Auto-generated from CSV. Edit CSV then run: python scripts/generate_spec_from_csv.py
+project: Vault Doc Manager
+test_type: Sanity / Smoke
+generated_from: data/Vault_Doc_Manager_Sanity_Test_Sheet.csv
+release_criteria:
+  block_A: All cases SAN-01 through SAN-08 must pass
+  block_B: No critical failure SAN-09 through SAN-27
+  block_C: No critical failure SAN-28 through SAN-36
+  block_D: SAN-37 and SAN-38 must pass
+  release_decision: All P0 cases pass; no open critical defects
+execution_order:
+- SAN-01 → SAN-08 (core happy path)
+- SAN-09 → SAN-27 (validation and negatives)
+- SAN-28 → SAN-36 (storage and APIs)
+- SAN-37 → SAN-39 (upload API and security)
+blocks:
+  A:
+  - id: SAN-01
+    module: Tenant
+    priority: P0
+    scenario: Verify tenant can be created successfully with valid configuration.
+    expected: Tenant is created successfully. A valid Tenant ID is returned and can
+      be used for subsequent request creation.
+  - id: SAN-02
+    module: Tenant
+    priority: P0
+    scenario: Verify system rejects duplicate Tenant Name.
+    expected: The second request is rejected. An appropriate validation or error message
+      is displayed. A duplicate tenant is not created.
+    expect_failure: true
+  - id: SAN-03
+    module: Tenant
+    priority: P0
+    scenario: Verify tenant configuration can be updated with valid data.
+    expected: The tenant is updated successfully and the revised configuration is
+      reflected correctly.
+  - id: SAN-04
+    module: Request
+    priority: P0
+    scenario: Verify request can be created using a valid Tenant ID and email address.
+    expected: The request is created successfully and a valid request link or request
+      ID is returned.
+  - id: SAN-05
+    module: Request
+    priority: P0
+    scenario: Verify request can be created using a valid Tenant ID and phone number.
+    expected: The request is created successfully and a valid request link or request
+      ID is returned.
+  - id: SAN-06
+    module: Request
+    priority: P0
+    scenario: Verify request creation fails when an invalid Tenant ID is used.
+    expected: The request is rejected and an appropriate error response is returned.
+    expect_failure: true
+  - id: SAN-07
+    module: Request
+    priority: P0
+    scenario: Verify request creation fails when both email and phone are missing.
+    expected: The request is rejected and a validation error is returned for the missing
+      contact information.
+    expect_failure: true
+  - id: SAN-08
+    module: Request
+    priority: P0
+    scenario: Verify request can be created with All document validation configuration.
+    expected: The request is created successfully and the All validation rule is stored
+      correctly.
+  B:
+  - id: SAN-09
+    module: Request
+    priority: P1
+    scenario: Verify request can be created with Any document validation configuration.
+    expected: The request is created successfully and the Any validation rule is stored
+      correctly.
+  - id: SAN-10
+    module: Request
+    priority: P1
+    scenario: Verify request can be created with Fixed document validation configuration.
+    expected: The request is created successfully and the Fixed validation rule is
+      stored correctly.
+  - id: SAN-11
+    module: Request Link
+    priority: P1
+    scenario: Verify a valid request link opens the OTP verification page.
+    expected: The user is redirected to the OTP verification page.
+  - id: SAN-12
+    module: Request Link
+    priority: P1
+    scenario: Verify an invalid request link cannot be accessed.
+    expected: The link is not accessible and an appropriate error or inaccessible
+      page is shown.
+    expect_failure: true
+  - id: SAN-13
+    module: Request Link
+    priority: P1
+    scenario: Verify an expired request link cannot be accessed.
+    expected: The expired link is not accessible and an appropriate message is displayed.
+    expect_failure: true
+  - id: SAN-14
+    module: Request Link
+    priority: P1
+    scenario: Verify a used or completed request link cannot be accessed again.
+    expected: The used link is not accessible and the user cannot continue the completed
+      flow again.
+    expect_failure: true
+  - id: SAN-15
+    module: OTP
+    priority: P1
+    scenario: Verify successful OTP verification redirects the user to the Document
+      Upload Page.
+    expected: OTP verification is successful and the user is redirected to the Document
+      Upload Page.
+  - id: SAN-16
+    module: OTP
+    priority: P1
+    scenario: Verify incorrect OTP is rejected.
+    expected: OTP verification fails and the user remains on the OTP page with an
+      appropriate error message.
+    expect_failure: true
+  - id: SAN-17
+    module: OTP
+    priority: P1
+    scenario: Verify expired OTP is rejected.
+    expected: OTP verification fails and an appropriate expiry message is displayed.
+    expect_failure: true
+  - id: SAN-18
+    module: OTP
+    priority: P1
+    scenario: Verify OTP can be resent after the configured resend time.
+    expected: A new OTP is sent successfully. The new OTP is accepted and the previous
+      OTP is no longer valid.
+  - id: SAN-19
+    module: Document Upload
+    priority: P1
+    scenario: Verify Document Upload Page loads correctly and Submit is disabled initially.
+    expected: The Document Upload Page loads correctly. The Submit button is disabled
+      until upload requirements are met.
+  - id: SAN-20
+    module: Document Upload
+    priority: P1
+    scenario: Verify All validation requires all configured documents before submission.
+    expected: Submit remains disabled after the first upload and becomes enabled only
+      after all required documents are uploaded.
+  - id: SAN-21
+    module: Document Upload
+    priority: P1
+    scenario: Verify Any validation allows submission after uploading one required
+      document.
+    expected: Submit becomes enabled after one valid document is uploaded.
+  - id: SAN-22
+    module: Document Upload
+    priority: P1
+    scenario: Verify Fixed validation allows submission only for the configured document.
+    expected: Submit becomes enabled when the specifically configured document is
+      uploaded.
+  - id: SAN-23
+    module: File Validation
+    priority: P1
+    scenario: Verify supported file format is accepted for upload.
+    expected: The file is accepted successfully for upload.
+  - id: SAN-24
+    module: File Validation
+    priority: P1
+    scenario: Verify unsupported file format is rejected.
+    expected: The file is rejected and the user cannot complete successful submission
+      with the unsupported file.
+    expect_failure: true
+  - id: SAN-25
+    module: File Validation
+    priority: P1
+    scenario: Verify oversized file is rejected based on tenant Maximum File Size.
+    expected: The oversized file is rejected and successful submission is not allowed.
+    expect_failure: true
+  - id: SAN-26
+    module: Malware
+    priority: P1
+    scenario: Verify safe document can be submitted successfully.
+    expected: The document is accepted as safe and the submission completes successfully
+      with the success screen displayed.
+  - id: SAN-27
+    module: Malware
+    priority: P1
+    scenario: Verify malware or suspected document is identified and blocked from
+      successful submission.
+    expected: The document is identified as unsafe or suspected. The success screen
+      is not shown and an appropriate validation message is displayed.
+    expect_failure: true
+  C:
+  - id: SAN-28
+    module: Storage
+    priority: P1
+    scenario: Verify uploaded document is stored temporarily before final processing.
+    expected: The document is present in temporary storage.
+  - id: SAN-29
+    module: Storage
+    priority: P1
+    scenario: Verify safe document is stored in Azure or Microsoft final storage when
+      Microsoft Storage is TRUE.
+    expected: The safe document is stored in Azure or Microsoft final storage and
+      not in S3 final storage.
+  - id: SAN-30
+    module: Storage
+    priority: P1
+    scenario: Verify malware document is stored in S3 quarantine when Microsoft Storage
+      is TRUE.
+    expected: The malware or suspected document is stored in S3 quarantine only.
+    expect_failure: true
+  - id: SAN-31
+    module: Storage
+    priority: P1
+    scenario: Verify safe document is stored in S3 final storage when Microsoft Storage
+      is FALSE.
+    expected: The safe document is stored in S3 final storage.
+  - id: SAN-32
+    module: Storage
+    priority: P1
+    scenario: Verify malware document is stored in S3 quarantine when Microsoft Storage
+      is FALSE.
+    expected: The malware or suspected document is stored in S3 quarantine only.
+    expect_failure: true
+  - id: SAN-33
+    module: Submission
+    priority: P1
+    scenario: Verify duplicate submission is blocked for a completed request.
+    expected: Duplicate submission is blocked and the completed request link cannot
+      be reused.
+    expect_failure: true
+  - id: SAN-34
+    module: Request Status API
+    priority: P1
+    scenario: Verify request status is returned correctly after successful submission.
+    expected: The API returns a successful response with the correct post-submission
+      request status.
+  - id: SAN-35
+    module: Document Status API
+    priority: P1
+    scenario: Verify document status is returned correctly for safe and malware documents.
+    expected: The safe document status reflects a safe or final state. The malware
+      document status reflects a suspected or quarantine state.
+    expect_failure: true
+  - id: SAN-36
+    module: Download API
+    priority: P1
+    scenario: Verify a valid safe document can be downloaded successfully.
+    expected: The document is downloaded successfully and the file content is intact.
+  D:
+  - id: SAN-37
+    module: Upload API
+    priority: P0
+    scenario: Verify a valid document can be uploaded through the Upload Document
+      API.
+    expected: The upload is successful and a valid document ID is returned.
+  - id: SAN-38
+    module: Security
+    priority: P0
+    scenario: Verify protected APIs reject requests without authentication.
+    expected: The request is rejected with an unauthorized response.
+    expect_failure: true
+  - id: SAN-39
+    module: Security
+    priority: P1
+    scenario: Verify cross-tenant access to another tenant's request or document is
+      blocked.
+    expected: Cross-tenant access is denied and no unauthorized data is exposed.
+    expect_failure: true

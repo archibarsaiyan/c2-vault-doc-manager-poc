@@ -1,0 +1,156 @@
+VAULT DOC MANAGER — MANUAL SANITY TEST SHEET,,,,,
+,,,,,
+Document Title,Manual Sanity Test Suite,,,,
+Project,Vault Doc Manager,,,,
+Test Type,Sanity / Smoke Testing,,,,
+Execution Mode,Manual,,,,
+Purpose,"To verify that core business functionality is working correctly after deployment, without performing full regression testing.",,,,
+Scope,"This suite covers Tenant setup, Request creation, browser link flow, OTP verification, document upload, file validation, malware handling, document storage, submission, status/download/upload APIs, and tenant security isolation.",,,,
+Out of Scope,"Full regression, performance testing, automation, and exhaustive negative combinations.",,,,
+,,,,,
+Environment,QA — To Be Confirmed,,,,
+Base URL,https://tohbngdihh.execute-api.us-west-2.amazonaws.com/,,,,
+Authentication,API Key — header name To Be Confirmed,,,,
+Temp Storage,vaultdocmanager-qa-temp-847291,,,,
+Final Storage (S3),vaultdocmanager-qa-final-847291,,,,
+Quarantine Storage,vaultdocmanager-qa-quarantine-847291,,,,
+Malware Test File,EICAR standard test file (QA environment only),,,,
+,,,,,
+Pre-requisites Before Execution,,,,,
+1,"Create or identify two tenants: one with Microsoft Storage = TRUE and one with Microsoft Storage = FALSE.",,,,
+2,"Confirm tenant-level Maximum File Size and allowed File Format before running file validation cases.",,,,
+3,"Ensure access to email/phone used for OTP verification, AWS S3 console for storage checks, and valid API credentials.",,,,
+4,"Do not use production data. Use unique Tenant Names for each sanity run.",,,,
+,,,,,
+Pass Criteria,,,,,
+Block A — Core Flow,"All cases from SAN-01 to SAN-08 must pass.",,,,
+Block B — Business Rules & Negatives,"No critical failure in SAN-09 to SAN-27.",,,,
+Block C — Storage & APIs,"No critical failure in SAN-28 to SAN-36.",,,,
+Block D — Security,"SAN-37 and SAN-38 must pass.",,,,
+Release Decision,"Build is sanity-approved only if all P0 cases pass with no open critical defects.",,,,
+,,,,,
+Recommended Execution Order,,,,,
+1,"SAN-01 → SAN-08 (core happy path)",,,,
+2,"SAN-09 → SAN-27 (validation and negative checks)",,,,
+3,"SAN-28 → SAN-36 (storage and API checks)",,,,
+4,"SAN-37 → SAN-38 (security)",,,,
+,,,,,
+TC ID,Module,Test Scenario,Test Steps,Expected Result,Status
+SAN-01,Tenant,Verify tenant can be created successfully with valid configuration.,"1. Submit a tenant creation request with all mandatory fields: Tenant Name, Storage Location, File Format, FE Upload URL, Maximum File Size, OTP Resend Time, OTP Expiry Time, and Microsoft Storage flag.
+2. Review the API response.
+3. Record the generated Tenant ID.","Tenant is created successfully. A valid Tenant ID is returned and can be used for subsequent request creation.",Not Run
+SAN-02,Tenant,Verify system rejects duplicate Tenant Name.,"1. Create a tenant with a unique Tenant Name.
+2. Attempt to create another tenant using the same Tenant Name.
+3. Review the API response.",The second request is rejected. An appropriate validation or error message is displayed. A duplicate tenant is not created.,Not Run
+SAN-03,Tenant,Verify tenant configuration can be updated with valid data.,"1. Select an existing tenant.
+2. Submit an update request with valid modified configuration values.
+3. Verify the updated tenant details.",The tenant is updated successfully and the revised configuration is reflected correctly.,Not Run
+SAN-04,Request,Verify request can be created using a valid Tenant ID and email address.,"1. Use a valid Tenant ID.
+2. Create a request with email, Player ID, and document validation configuration.
+3. Save the returned request link or request ID.",The request is created successfully and a valid request link or request ID is returned.,Not Run
+SAN-05,Request,Verify request can be created using a valid Tenant ID and phone number.,"1. Use a valid Tenant ID.
+2. Create a request with phone number, Player ID, and document validation configuration.
+3. Save the returned request link or request ID.",The request is created successfully and a valid request link or request ID is returned.,Not Run
+SAN-06,Request,Verify request creation fails when an invalid Tenant ID is used.,"1. Submit a request creation request using an invalid or non-existing Tenant ID.
+2. Review the API response.",The request is rejected and an appropriate error response is returned.,Not Run
+SAN-07,Request,Verify request creation fails when both email and phone are missing.,"1. Submit a request creation request without email and without phone.
+2. Review the API response.",The request is rejected and a validation error is returned for the missing contact information.,Not Run
+SAN-08,Request,Verify request can be created with All document validation configuration.,"1. Create a request with document validation type set to All.
+2. Configure two requested documents.
+3. Review the saved request configuration.",The request is created successfully and the All validation rule is stored correctly.,Not Run
+SAN-09,Request,Verify request can be created with Any document validation configuration.,"1. Create a request with document validation type set to Any.
+2. Configure two requested documents.
+3. Review the saved request configuration.",The request is created successfully and the Any validation rule is stored correctly.,Not Run
+SAN-10,Request,Verify request can be created with Fixed document validation configuration.,"1. Create a request with document validation type set to Fixed.
+2. Configure one specific required document.
+3. Review the saved request configuration.",The request is created successfully and the Fixed validation rule is stored correctly.,Not Run
+SAN-11,Request Link,Verify a valid request link opens the OTP verification page.,"1. Open a valid request link in the browser.
+2. Observe the landing page.",The user is redirected to the OTP verification page.,Not Run
+SAN-12,Request Link,Verify an invalid request link cannot be accessed.,"1. Open an invalid or fabricated request link in the browser.
+2. Observe the application behavior.",The link is not accessible and an appropriate error or inaccessible page is shown.,Not Run
+SAN-13,Request Link,Verify an expired request link cannot be accessed.,"1. Open a request link that has expired based on business rules.
+2. Observe the application behavior.",The expired link is not accessible and an appropriate message is displayed.,Not Run
+SAN-14,Request Link,Verify a used or completed request link cannot be accessed again.,"1. Complete a request successfully.
+2. Re-open the same request link in the browser.",The used link is not accessible and the user cannot continue the completed flow again.,Not Run
+SAN-15,OTP,Verify successful OTP verification redirects the user to the Document Upload Page.,"1. Open a valid request link.
+2. Retrieve the 6-digit OTP sent to the registered email or phone.
+3. Enter the correct OTP and submit.",OTP verification is successful and the user is redirected to the Document Upload Page.,Not Run
+SAN-16,OTP,Verify incorrect OTP is rejected.,"1. Open a valid request link.
+2. Enter an incorrect 6-digit OTP.
+3. Submit the OTP.",OTP verification fails and the user remains on the OTP page with an appropriate error message.,Not Run
+SAN-17,OTP,Verify expired OTP is rejected.,"1. Open a valid request link and receive an OTP.
+2. Wait until the OTP expires based on tenant OTP Expiry Time configuration.
+3. Enter the expired OTP and submit.",OTP verification fails and an appropriate expiry message is displayed.,Not Run
+SAN-18,OTP,Verify OTP can be resent after the configured resend time.,"1. Open a valid request link and receive the first OTP.
+2. Wait until the configured OTP Resend Time has passed.
+3. Click Resend OTP.
+4. Verify the newly received OTP.",A new OTP is sent successfully. The new OTP is accepted and the previous OTP is no longer valid.,Not Run
+SAN-19,Document Upload,Verify Document Upload Page loads correctly and Submit is disabled initially.,"1. Complete OTP verification successfully.
+2. Confirm the requested documents are displayed.
+3. Check the Submit button before uploading any file.",The Document Upload Page loads correctly. The Submit button is disabled until upload requirements are met.,Not Run
+SAN-20,Document Upload,Verify All validation requires all configured documents before submission.,"1. Open a request configured with All validation and two required documents.
+2. Upload only the first document and check the Submit button.
+3. Upload the second document and check the Submit button.",Submit remains disabled after the first upload and becomes enabled only after all required documents are uploaded.,Not Run
+SAN-21,Document Upload,Verify Any validation allows submission after uploading one required document.,"1. Open a request configured with Any validation and two configured documents.
+2. Upload only one valid document.
+3. Check the Submit button.",Submit becomes enabled after one valid document is uploaded.,Not Run
+SAN-22,Document Upload,Verify Fixed validation allows submission only for the configured document.,"1. Open a request configured with Fixed validation for a specific document.
+2. Upload the configured required document.
+3. Check the Submit button.",Submit becomes enabled when the specifically configured document is uploaded.,Not Run
+SAN-23,File Validation,Verify supported file format is accepted for upload.,"1. On the Document Upload Page, upload a file that matches the tenant File Format configuration.
+2. Observe the upload result.",The file is accepted successfully for upload.,Not Run
+SAN-24,File Validation,Verify unsupported file format is rejected.,"1. Upload a file format that is not configured for the tenant.
+2. Attempt to continue or submit.",The file is rejected and the user cannot complete successful submission with the unsupported file.,Not Run
+SAN-25,File Validation,Verify oversized file is rejected based on tenant Maximum File Size.,"1. Upload a file larger than the tenant Maximum File Size.
+2. Attempt to continue or submit.",The oversized file is rejected and successful submission is not allowed.,Not Run
+SAN-26,Malware,Verify safe document can be submitted successfully.,"1. Upload a valid safe document that meets all upload requirements.
+2. Click Submit.
+3. Observe the result.",The document is accepted as safe and the submission completes successfully with the success screen displayed.,Not Run
+SAN-27,Malware,Verify malware or suspected document is identified and blocked from successful submission.,"1. Upload the EICAR malware test file.
+2. Click Submit.
+3. Observe the UI and processing result.",The document is identified as unsafe or suspected. The success screen is not shown and an appropriate validation message is displayed.,Not Run
+SAN-28,Storage,Verify uploaded document is stored temporarily before final processing.,"1. Upload a valid document.
+2. Verify the document location in temporary storage before final processing completes.",The document is present in temporary storage.,Not Run
+SAN-29,Storage,Verify safe document is stored in Azure or Microsoft final storage when Microsoft Storage is TRUE.,"1. Use a tenant with Microsoft Storage = TRUE.
+2. Upload and submit a safe document.
+3. Verify the final storage location.",The safe document is stored in Azure or Microsoft final storage and not in S3 final storage.,Not Run
+SAN-30,Storage,Verify malware document is stored in S3 quarantine when Microsoft Storage is TRUE.,"1. Use a tenant with Microsoft Storage = TRUE.
+2. Upload and submit a malware test document.
+3. Verify the storage location.",The malware or suspected document is stored in S3 quarantine only.,Not Run
+SAN-31,Storage,Verify safe document is stored in S3 final storage when Microsoft Storage is FALSE.,"1. Use a tenant with Microsoft Storage = FALSE.
+2. Upload and submit a safe document.
+3. Verify the final storage location.",The safe document is stored in S3 final storage.,Not Run
+SAN-32,Storage,Verify malware document is stored in S3 quarantine when Microsoft Storage is FALSE.,"1. Use a tenant with Microsoft Storage = FALSE.
+2. Upload and submit a malware test document.
+3. Verify the storage location.",The malware or suspected document is stored in S3 quarantine only.,Not Run
+SAN-33,Submission,Verify duplicate submission is blocked for a completed request.,"1. Complete a successful document submission.
+2. Attempt to submit again or reuse the same request link.",Duplicate submission is blocked and the completed request link cannot be reused.,Not Run
+SAN-34,Request Status API,Verify request status is returned correctly after successful submission.,"1. Complete a successful submission.
+2. Call the Request Status API using the valid request ID.
+3. Review the response.",The API returns a successful response with the correct post-submission request status.,Not Run
+SAN-35,Document Status API,Verify document status is returned correctly for safe and malware documents.,"1. Obtain one safe document ID and one malware or suspected document ID.
+2. Call the Document Status API for each document.
+3. Compare the returned statuses.",The safe document status reflects a safe or final state. The malware document status reflects a suspected or quarantine state.,Not Run
+SAN-36,Download API,Verify a valid safe document can be downloaded successfully.,"1. Call the document download API for a valid safe document.
+2. Open or verify the downloaded file.",The document is downloaded successfully and the file content is intact.,Not Run
+SAN-37,Upload API,Verify a valid document can be uploaded through the Upload Document API.,"1. Call POST /documents with a valid file and required request details.
+2. Review the API response.",The upload is successful and a valid document ID is returned.,Not Run
+SAN-38,Security,Verify protected APIs reject requests without authentication.,"1. Call a protected API without providing authentication.
+2. Review the response.",The request is rejected with an unauthorized response.,Not Run
+SAN-39,Security,Verify cross-tenant access to another tenant's request or document is blocked.,"1. Create or identify resources in Tenant A and Tenant B.
+2. Attempt to access Tenant B request or document using Tenant A credentials or context.",Cross-tenant access is denied and no unauthorized data is exposed.,Not Run
+,,,,,
+Test Execution Summary,,,,,
+Executed By,,,,,
+Execution Date,,,,,
+Environment,,,,,
+Build / Release Version,,,,,
+Total Cases,39,,,,
+Passed,,,,,
+Failed,,,,,
+Blocked,,,,,
+Not Run,,,,,
+Sanity Result,"Pass / Fail",,,,
+Comments,,,,,
+Reviewed By,,,,,
+Review Date,,,,,

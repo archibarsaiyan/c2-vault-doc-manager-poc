@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "vault-sanity": {
+      "command": "/opt/homebrew/bin/python3.12",
+      "args": ["/absolute/path/to/c2-evaluation-poc/mcp_server/server.py"]
+    }
+  }
+}
